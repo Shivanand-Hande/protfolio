@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shivanand R Hande — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,200&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0a0f;--border:#1e1e2e;--accent:#6ee7b7;--accent2:#38bdf8;--accent3:#f472b6;--text:#e2e8f0;--muted:#64748b;--card:#13131f;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font-size:14px;line-height:1.7;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;background:rgba(10,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8rem 3rem 4rem;gap:4rem;}
+.hero-tag{display:inline-block;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:0.3rem 0.8rem;border-radius:2px;margin-bottom:2rem;}
+h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:800;line-height:1;letter-spacing:-0.03em;}
+h1 em{font-style:normal;display:block;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{margin-top:1.5rem;color:var(--muted);max-width:420px;font-size:0.85rem;}
+.hero-cta{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;}
+.btn{display:inline-block;padding:0.75rem 1.75rem;border-radius:3px;text-decoration:none;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;font-family:'DM Mono',monospace;}
+.btn-primary{background:var(--accent);color:#0a0a0f;font-weight:700;}
+.btn-primary:hover{background:#34d399;transform:translateY(-2px);box-shadow:0 8px 24px rgba(110,231,183,0.25);}
+.btn-outline{border:1px solid var(--border);color:var(--text);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.hero-right{display:flex;flex-direction:column;gap:1rem;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:border-color 0.2s,transform 0.2s;}
+.stat-card:hover{border-color:var(--accent);transform:translateX(6px);}
+.stat-icon{font-size:1.5rem;}
+.stat-label{color:var(--muted);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;}
+.stat-value{color:var(--text);font-size:0.9rem;font-family:'Syne',sans-serif;font-weight:600;}
+
+.sec{padding:6rem 3rem;border-top:1px solid var(--border);}
+.sec-header{display:flex;align-items:baseline;gap:1.5rem;margin-bottom:3rem;}
+.sec-num{font-size:0.7rem;color:var(--accent);letter-spacing:0.15em;}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;letter-spacing:-0.02em;}
+.sec-line{flex:1;height:1px;background:var(--border);}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1.75rem 1.25rem;transition:border-color 0.2s;}
+.skill-card:hover{border-color:rgba(56,189,248,0.4);}
+.skill-card-header{display:flex;align-items:center;gap:0.5rem;margin-bottom:1.25rem;}
+.skill-dot{width:10px;height:10px;border-radius:50%;background:#38bdf8;}
+.skill-card-title{font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#38bdf8;}
+.skill-bar-row{margin-bottom:0.85rem;}
+.skill-bar-label{display:flex;justify-content:space-between;margin-bottom:0.3rem;}
+.skill-bar-name{font-size:0.82rem;color:var(--text);font-family:'DM Mono',monospace;}
+.skill-bar-pct{font-size:0.75rem;font-weight:600;font-family:'DM Mono',monospace;color:#38bdf8;}
+.skill-bar-track{height:6px;background:#1e2a35;border-radius:99px;overflow:hidden;}
+.skill-bar-fill{height:100%;border-radius:99px;background:#38bdf8;width:0%;transition:width 1.4s cubic-bezier(0.4,0,0.2,1);}
+.skill-chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;}
+.skill-pill{font-size:0.68rem;font-family:'DM Mono',monospace;padding:0.25rem 0.7rem;border-radius:99px;border:1.5px solid #38bdf8;color:#38bdf8;background:transparent;}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:2rem;transition:all 0.3s;}
+.project-card:hover{border-color:rgba(110,231,183,0.4);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4);}
+.project-badge{display:inline-block;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(56,189,248,0.3);padding:0.2rem 0.6rem;border-radius:2px;margin-bottom:1rem;}
+.project-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.75rem;}
+.project-desc{color:var(--muted);font-size:0.82rem;margin-bottom:1.25rem;line-height:1.8;}
+.project-points{list-style:none;margin-bottom:1.25rem;}
+.project-points li{font-size:0.78rem;color:var(--muted);padding:0.3rem 0 0.3rem 1.2rem;position:relative;}
+.project-points li::before{content:'→';position:absolute;left:0;color:var(--accent);}
+.tech-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.tech-tag{font-size:0.65rem;color:var(--accent);background:rgba(110,231,183,0.08);border:1px solid rgba(110,231,183,0.2);padding:0.2rem 0.55rem;border-radius:2px;}
+
+/* EDUCATION */
+.edu-timeline{position:relative;}
+.edu-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent);}
+.edu-item{padding:0 0 2.5rem 2.5rem;position:relative;}
+.edu-item::before{content:'';position:absolute;left:-4px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);}
+.edu-year{font-size:0.7rem;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.3rem;}
+.edu-degree{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.2rem;}
+.edu-school{color:var(--muted);font-size:0.8rem;}
+.edu-score{display:inline-block;margin-top:0.5rem;font-size:0.7rem;color:var(--accent2);background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.2);padding:0.2rem 0.6rem;border-radius:2px;}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.5rem;text-align:center;transition:all 0.2s;}
+.cert-card:hover{border-color:var(--accent3);transform:translateY(-3px);}
+.cert-icon{font-size:2rem;margin-bottom:0.75rem;}
+.cert-name{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:600;margin-bottom:0.3rem;}
+.cert-issuer{font-size:0.7rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;}
+
+#contact{padding:6rem 3rem 8rem;border-top:1px solid var(--border);text-align:center;}
+.contact-headline{font-family:'Fraunces',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;font-style:italic;margin-bottom:1rem;}
+.contact-sub{color:var(--muted);margin-bottom:3rem;font-size:0.85rem;}
+.contact-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;}
+.contact-link{display:flex;align-items:center;gap:0.6rem;padding:0.75rem 1.5rem;border:1px solid var(--border);border-radius:4px;color:var(--text);text-decoration:none;font-size:0.8rem;transition:all 0.2s;}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+footer{padding:1.5rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--muted);font-size:0.7rem;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  #hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;}
+  .hero-right{display:none;}
+  .sec{padding:4rem 1.5rem;}
+  #contact{padding:4rem 1.5rem 6rem;}
+  footer{flex-direction:column;gap:0.5rem;padding:1rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SRH</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Available for Opportunities</span>
+    <h1>Shivanand<br><em>R Hande</em></h1>
+    <p class="hero-sub">Computer Science student passionate about building scalable web applications and solving problems with clean, efficient code — seeking a Full Stack Developer role.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card"><span class="stat-icon">🎓</span><div><div class="stat-label">Current</div><div class="stat-value">B.E. CSE — 8.18 SGPA</div></div></div>
+    <div class="stat-card"><span class="stat-icon">📍</span><div><div class="stat-label">Location</div><div class="stat-value">Janwad, Karnataka, India</div></div></div>
+    <div class="stat-card"><span class="stat-icon">🛠</span><div><div class="stat-label">Core Stack</div><div class="stat-value">Python · SQL · JavaScript</div></div></div>
+    <div class="stat-card"><span class="stat-icon">💻</span><div><div class="stat-label">Focus</div><div class="stat-value">Full Stack · Web · ML</div></div></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Technical Skills</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-dot"></div>
+        <span class="skill-card-title">Frontend</span>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span class="skill-bar-name">HTML5</span><span class="skill-bar-pct">90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="90"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span class="skill-bar-name">CSS3</span><span class="skill-bar-pct">85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span class="skill-bar-name">JavaScript</span><span class="skill-bar-pct">80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="80"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span class="skill-bar-name">React.js</span><span class="skill-bar-pct">65%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="65"></div></div>
+      </div>
+      <div class="skill-chips">
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">JS</span>
+        <span class="skill-pill">React</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-dot"></div>
+        <span class="skill-card-title">Backend</span>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span class="skill-bar-name">Java</span><span class="skill-bar-pct">55%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="55"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span class="skill-bar-name">MySQL</span><span class="skill-bar-pct">80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="80"></div></div>
+      </div>
+      <div class="skill-chips">
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">MySQL</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-dot"></div>
+        <span class="skill-card-title">Tools</span>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span class="skill-bar-name">SQL</span><span class="skill-bar-pct">78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="78"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span class="skill-bar-name">Git / GitHub</span><span class="skill-bar-pct">65%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="65"></div></div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span class="skill-bar-name">VS Code</span><span class="skill-bar-pct">90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="90"></div></div>
+      </div>
+      <div class="skill-chips">
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">Git</span>
+        <span class="skill-pill">VS Code</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Projects</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <span class="project-badge">Full-Stack</span>
+      <h3 class="project-title">Smart Internship Task Tracker</h3>
+      <p class="project-desc">A role-based digital task tracking system bridging mentors and interns with real-time interaction.</p>
+      <ul class="project-points">
+        <li>Role-based authentication for mentors and interns</li>
+        <li>Interns view tasks, submit work &amp; get real-time notifications</li>
+        <li>Backend via Node.js + Express.js; data stored in MongoDB</li>
+      </ul>
+      <div class="tech-tags">
+        <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Flask</span><span class="tech-tag">React</span><span class="tech-tag">MySQL</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Node.js</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge">ML · 2023–2024</span>
+      <h3 class="project-title">Harvestify</h3>
+      <p class="project-desc">Crop Recommendation &amp; Disease Detection — ML-powered web app helping farmers grow smarter.</p>
+      <ul class="project-points">
+        <li>Recommends crops based on live weather &amp; user location</li>
+        <li>Disease detection via image upload + fertilizer suggestions</li>
+        <li>Live market prices, chatbot &amp; voice commands</li>
+        <li>Secure multi-page Flask-powered interface</li>
+      </ul>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">Scikit-Learn</span><span class="tech-tag">Matplotlib</span><span class="tech-tag">Flask</span><span class="tech-tag">HTML/CSS</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge">Full-Stack</span>
+      <h3 class="project-title">🎓 CampusConnect</h3>
+      <p class="project-desc">College Event &amp; Club Management — full-stack web app for campus engagement.</p>
+      <ul class="project-points">
+        <li>Manage student clubs with approval workflows</li>
+        <li>Discover events &amp; RSVP with capacity control</li>
+        <li>QR-based smart attendance tracking</li>
+        <li>Real-time notifications &amp; analytics dashboard</li>
+        <li>Automated certificate generation</li>
+      </ul>
+      <div class="tech-tags">
+        <span class="tech-tag">React</span><span class="tech-tag">Vite</span><span class="tech-tag">Tailwind CSS</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">MySQL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="sec">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Education</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-year">2022 — 2026</div>
+      <div class="edu-degree">Bachelor of Engineering — Computer Science</div>
+      <div class="edu-school">Hirasugar Institute of Technology, Nidasoshi</div>
+      <span class="edu-score">SGPA: 8.18 / 10.0</span>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2020 — 2022</div>
+      <div class="edu-degree">Standard XII</div>
+      <div class="edu-school">Konnur PU College, Yellatti</div>
+      <span class="edu-score">92.5%</span>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2019</div>
+      <div class="edu-degree">Standard X</div>
+      <div class="edu-school">Government High School, Shiradavada</div>
+      <span class="edu-score">87.2%</span>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="sec">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Certifications</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card"><div class="cert-icon">☕</div><div class="cert-name">Java Completion</div><div class="cert-issuer">Infosys Springboard</div></div>
+    <div class="cert-card"><div class="cert-icon">🗄️</div><div class="cert-name">Database Management System</div><div class="cert-issuer">Infosys Springboard</div></div>
+    <div class="cert-card"><div class="cert-icon">🐍</div><div class="cert-name">Python</div><div class="cert-issuer">Infosys Springboard</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="contact-headline">Let's build something together.</p>
+  <p class="contact-sub">Open to internships, Full Stack Developer roles &amp; collaborations.</p>
+  <div class="contact-links">
+    <a href="mailto:Shivahande64@gmail.com" class="contact-link">✉️ Shivahande64@gmail.com</a>
+    <a href="tel:+917619149083" class="contact-link">📞 +91 7619149083</a>
+    <span class="contact-link">📍 Janwad, Karnataka</span>
+  </div>
+</section>
+
+<footer>
+  <span>Shivanand R Hande © 2026</span>
+  <span>Built with 🌱 &amp; code</span>
+</footer>
+
+<script>
+// Cursor glow
+var glow = document.createElement('div');
+glow.style.cssText = 'position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(110,231,183,0.06) 0%,transparent 70%);pointer-events:none;transform:translate(-50%,-50%);z-index:0;left:-999px;top:-999px;';
+document.body.appendChild(glow);
+document.addEventListener('mousemove', function(e){ glow.style.left = e.clientX+'px'; glow.style.top = e.clientY+'px'; });
+
+// Skill bars — animate on scroll into view
+function animateBars(card) {
+  var fills = card.querySelectorAll('.skill-bar-fill');
+  fills.forEach(function(fill) {
+    if(!fill.style.width || fill.style.width === '0%') {
+      var w = fill.getAttribute('data-w');
+      fill.style.width = w + '%';
+    }
+  });
+}
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if(entry.isIntersecting) {
+      animateBars(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.skill-card').forEach(function(card) {
+  observer.observe(card);
+});
+</script>
+</body>
+</html>
